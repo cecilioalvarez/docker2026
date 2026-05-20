@@ -1,0 +1,183 @@
+========================================
+DOCKER BÁSICO CON ALPINE LINUX
+========================================
+
+1. DESCARGAR LA IMAGEN DE ALPINE
+----------------------------------------
+
+docker pull alpine
+
+Descarga la imagen oficial de Alpine desde Docker Hub.
+
+
+2. EJECUTAR UN CONTENEDOR INTERACTIVO
+----------------------------------------
+
+docker run -it alpine sh
+
+Inicia un contenedor Alpine y abre una consola shell.
+
+
+3. VER CONTENEDORES EN EJECUCIÓN
+----------------------------------------
+
+docker ps
+
+Muestra los contenedores activos.
+
+
+4. VER TODOS LOS CONTENEDORES
+----------------------------------------
+
+docker ps -a
+
+Muestra tanto los contenedores activos como los detenidos.
+
+
+5. VER IMÁGENES DESCARGADAS
+----------------------------------------
+
+docker images
+
+Lista todas las imágenes disponibles en Docker.
+
+
+6. ENTRAR EN UN CONTENEDOR YA INICIADO
+----------------------------------------
+
+docker exec -it <id_contenedor> sh
+
+Permite acceder a un contenedor que está funcionando.
+
+Ejemplo:
+
+docker exec -it 8f3d2c sh
+
+
+7. DETENER UN CONTENEDOR
+----------------------------------------
+
+docker stop <id_contenedor>
+
+Detiene un contenedor en ejecución.
+
+
+8. ELIMINAR UN CONTENEDOR
+----------------------------------------
+
+docker rm <id_contenedor>
+
+Elimina un contenedor detenido.
+
+
+9. ELIMINAR UNA IMAGEN
+----------------------------------------
+
+docker rmi alpine
+
+Borra la imagen Alpine del sistema.
+
+
+10. EJECUTAR ALPINE EN SEGUNDO PLANO
+----------------------------------------
+
+docker run -d alpine sleep 1000
+
+Inicia un contenedor en background.
+
+
+11. VER LOGS DE UN CONTENEDOR
+----------------------------------------
+
+docker logs <id_contenedor>
+
+Muestra la salida generada por el contenedor.
+
+
+12. CREAR UN CONTENEDOR CON NOMBRE
+----------------------------------------
+
+docker run -it --name mi_alpine alpine sh
+
+Asigna un nombre personalizado al contenedor.
+
+
+13. VER INFORMACIÓN DEL SISTEMA DOCKER
+----------------------------------------
+
+docker info
+
+Muestra información detallada del motor Docker.
+
+
+14. VER VERSIÓN DE DOCKER
+----------------------------------------
+
+docker version
+
+Muestra la versión del cliente y servidor Docker.
+
+
+========================================
+FLUJO TÍPICO DE TRABAJO
+========================================
+
+# Descargar Alpine
+
+docker pull alpine
+
+
+# Ejecutar un contenedor
+
+docker run -it --name prueba alpine sh
+
+
+# Ver contenedores
+
+docker ps
+
+
+# Salir del contenedor
+
+exit
+
+
+# Arrancar nuevamente el contenedor
+
+docker start -i prueba
+
+
+# Eliminar el contenedor
+
+docker rm prueba
+
+
+========================================
+COMANDOS ÚTILES DENTRO DE ALPINE
+========================================
+
+ls
+
+pwd
+
+cat /etc/os-release
+
+apk update
+
+apk add curl
+
+echo "Hola Docker"
+
+========================================
+EJEMPLO RÁPIDO
+========================================
+
+docker run -it alpine
+
+# Dentro del contenedor:
+
+ls
+pwd
+cat /etc/os-release
+
+========================================

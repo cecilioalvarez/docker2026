@@ -1,0 +1,154 @@
+```txt
+----------------------------------------------------
+26. Borrar una imagen concreta
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker rmi alpine                  █
+██████████████████████████████████████
+
+Explicación:
+
+- Elimina una imagen concreta.
+- La imagen no debe estar siendo usada por contenedores activos.
+- rmi significa "remove image".
+
+
+
+----------------------------------------------------
+27. Forzar borrado de una imagen
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker rmi -f alpine               █
+██████████████████████████████████████
+
+Explicación:
+
+- Fuerza la eliminación de la imagen.
+- Útil cuando existen referencias o tags asociados.
+
+
+
+----------------------------------------------------
+28. Ver estadísticas de un contenedor concreto
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker stats mi-alpine             █
+██████████████████████████████████████
+
+Explicación:
+
+- Muestra únicamente estadísticas del contenedor indicado.
+- Permite analizar CPU y memoria de forma más precisa.
+
+
+
+----------------------------------------------------
+29. Ver estadísticas sin actualización continua
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker stats --no-stream           █
+██████████████████████████████████████
+
+Explicación:
+
+- Muestra una única captura de estadísticas.
+- Muy útil para scripts y automatización.
+
+
+
+----------------------------------------------------
+30. Ver procesos dentro de un contenedor
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker top mi-alpine               █
+██████████████████████████████████████
+
+Explicación:
+
+- Similar al comando ps de Linux.
+- Permite ver procesos activos dentro del contenedor.
+
+
+
+----------------------------------------------------
+31. Consultar uso de espacio Docker
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker system df                   █
+██████████████████████████████████████
+
+Explicación:
+
+- Muestra consumo de disco de:
+  
+  - imágenes
+  - contenedores
+  - volúmenes
+  - caché
+
+- Muy útil para mantenimiento.
+
+
+
+----------------------------------------------------
+32. Ver eventos en tiempo real
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker events                      █
+██████████████████████████████████████
+
+Explicación:
+
+- Monitoriza eventos Docker en tiempo real.
+- Permite observar:
+
+  - creación
+  - arranque
+  - parada
+  - borrado de contenedores
+
+
+
+----------------------------------------------------
+33. Consultar información global de Docker
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker info                        █
+██████████████████████████████████████
+
+Explicación:
+
+- Muestra información completa del motor Docker.
+- Incluye:
+
+  - número de contenedores
+  - imágenes
+  - driver de almacenamiento
+  - memoria disponible
+  - versión de Docker
+  - configuración del sistema
+```

@@ -1,0 +1,260 @@
+```txt id="nginxwindows01"
+====================================================
+DOCKER + NGINX EN WINDOWS
+EJEMPLOS PRÁCTICOS Y ÚTILES
+====================================================
+
+
+----------------------------------------------------
+COMANDOS BÁSICOS YA CONOCIDOS
+----------------------------------------------------
+
+docker pull nginx
+docker images
+docker ps
+docker logs
+docker exec
+docker stop
+docker start
+docker rm
+docker rmi
+docker stats
+docker inspect
+
+Con Nginx normalmente trabajamos con:
+
+- puertos
+- contenido web
+- configuración
+- logs HTTP
+- proxy inverso
+
+
+
+----------------------------------------------------
+1. Ejecutar Nginx
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker run -d --name mi-nginx -p 8080:80 nginx
+██████████████████████████████████████
+
+Explicación:
+
+- Arranca Nginx en segundo plano.
+- Publica el puerto 80 en el 8080 local.
+
+Abrir:
+
+http://localhost:8080
+
+
+
+----------------------------------------------------
+2. Ver respuesta HTTP
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ curl -I http://localhost:8080      █
+██████████████████████████████████████
+
+Explicación:
+
+- Muestra cabeceras HTTP.
+- Permite validar el servidor.
+
+
+
+----------------------------------------------------
+3. Entrar al contenedor
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker exec -it mi-nginx bash      █
+██████████████████████████████████████
+
+Explicación:
+
+- Abre una terminal dentro del contenedor.
+
+
+
+----------------------------------------------------
+4. Ver archivos web de Nginx
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████████████
+█ docker exec mi-nginx ls /usr/share/nginx/html
+██████████████████████████████████████████████
+
+Explicación:
+
+- Muestra la carpeta web principal.
+
+
+
+----------------------------------------------------
+5. Crear una página HTML simple
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████████████
+█ echo "<h1>Hola Nginx</h1>" > index.html
+██████████████████████████████████████████████
+
+Explicación:
+
+- Genera una página HTML sencilla.
+
+
+
+----------------------------------------------------
+6. Compartir carpeta local con Nginx
+----------------------------------------------------
+
+COMANDO CMD
+
+██████████████████████████████████████████████
+█ docker run -d --name mi-web -p 8080:80 ^
+█ -v %cd%:/usr/share/nginx/html nginx
+██████████████████████████████████████████████
+
+COMANDO POWERSHELL
+
+██████████████████████████████████████████████
+█ docker run -d --name mi-web -p 8080:80 `
+█ -v ${PWD}:/usr/share/nginx/html nginx
+██████████████████████████████████████████████
+
+Explicación:
+
+- Comparte la carpeta actual de Windows.
+- Nginx publica directamente los archivos locales.
+
+
+
+----------------------------------------------------
+7. Ver logs HTTP
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████████████
+█ docker exec mi-nginx cat /var/log/nginx/access.log
+██████████████████████████████████████████████
+
+Explicación:
+
+- Permite ver las peticiones HTTP realizadas.
+
+
+
+----------------------------------------------------
+8. Validar configuración Nginx
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker exec mi-nginx nginx -t      █
+██████████████████████████████████████
+
+Explicación:
+
+- Comprueba si la configuración es correcta.
+
+
+
+----------------------------------------------------
+9. Recargar configuración
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████
+█ docker exec mi-nginx nginx -s reload
+██████████████████████████████████████
+
+Explicación:
+
+- Recarga Nginx sin reiniciar el contenedor.
+
+
+
+----------------------------------------------------
+10. Copiar archivos al contenedor
+----------------------------------------------------
+
+COMANDO
+
+██████████████████████████████████████████████
+█ docker cp index.html mi-nginx:/usr/share/nginx/html/index.html
+██████████████████████████████████████████████
+
+Explicación:
+
+- Sustituye la página principal de Nginx.
+
+
+
+----------------------------------------------------
+11. Crear una imagen propia
+----------------------------------------------------
+
+Dockerfile
+
+██████████████████████████████████████
+█ FROM nginx                         
+█ COPY index.html /usr/share/nginx/html/index.html
+██████████████████████████████████████
+
+CONSTRUIR
+
+██████████████████████████████████████
+█ docker build -t mi-nginx-web .     █
+██████████████████████████████████████
+
+EJECUTAR
+
+██████████████████████████████████████████████
+█ docker run -d -p 8080:80 mi-nginx-web
+██████████████████████████████████████████████
+
+Explicación:
+
+- Genera una imagen personalizada con tu web.
+
+
+
+----------------------------------------------------
+12. Configurar Nginx como proxy inverso
+----------------------------------------------------
+
+CONFIGURACIÓN
+
+██████████████████████████████████████████████
+█ location / {                            
+█     proxy_pass http://host.docker.internal:3000;
+█ }                                        
+██████████████████████████████████████████████
+
+Explicación:
+
+- Redirige peticiones hacia otra aplicación.
+- Muy usado con Spring Boot, Node o APIs REST.
+- host.docker.internal permite acceder al host Windows.
+
+
+====================================================
+FIN
+====================================================
+```

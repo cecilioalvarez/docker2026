@@ -1,0 +1,250 @@
+====================================================
+DOCKER + MYSQL EN WINDOWS
+EJEMPLOS AGRUPADOS Y PRÁCTICOS
+====================================================
+
+
+----------------------------------------------------
+BLOQUE 1. ARRANQUE BÁSICO
+----------------------------------------------------
+
+docker pull mysql
+
+docker run -d --name mi-mysql ^
+-e MYSQL_ROOT_PASSWORD=admin ^
+-p 3306:3306 mysql
+
+docker ps
+
+docker logs mi-mysql
+
+Explicación:
+
+- Descarga y arranca MySQL.
+- Define contraseña para root.
+- Publica el puerto 3306.
+- Permite comprobar si MySQL inició correctamente.
+
+
+
+----------------------------------------------------
+BLOQUE 2. ENTRAR A MYSQL
+----------------------------------------------------
+
+docker exec -it mi-mysql mysql -uroot -p
+
+Contraseña:
+
+admin
+
+Comandos dentro de MySQL:
+
+SHOW DATABASES;
+
+CREATE DATABASE tienda;
+
+USE tienda;
+
+Explicación:
+
+- Accede al cliente MySQL.
+- Permite crear y seleccionar bases de datos.
+
+
+
+----------------------------------------------------
+BLOQUE 3. CREAR MYSQL CON BASE DE DATOS Y USUARIO
+----------------------------------------------------
+
+docker run -d --name mysql-app ^
+-e MYSQL_ROOT_PASSWORD=admin ^
+-e MYSQL_DATABASE=tienda ^
+-e MYSQL_USER=usuario ^
+-e MYSQL_PASSWORD=clave ^
+-p 3306:3306 mysql
+
+Conectarse:
+
+docker exec -it mysql-app mysql -uusuario -p tienda
+
+Contraseña:
+
+clave
+
+Explicación:
+
+- Crea una base de datos inicial.
+- Crea un usuario específico.
+- Es mejor que usar root para una aplicación.
+
+
+
+----------------------------------------------------
+BLOQUE 4. TRABAJAR CON TABLAS Y DATOS
+----------------------------------------------------
+
+Dentro de MySQL:
+
+CREATE TABLE productos (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  nombre VARCHAR(100),
+  precio DECIMAL(10,2)
+);
+
+INSERT INTO productos(nombre, precio)
+VALUES ('Portátil', 999.99);
+
+SELECT * FROM productos;
+
+Explicación:
+
+- Crea una tabla.
+- Inserta datos.
+- Consulta la información almacenada.
+
+
+
+----------------------------------------------------
+BLOQUE 5. PERSISTENCIA CON VOLUMEN
+----------------------------------------------------
+
+docker run -d --name mysql-volumen ^
+-e MYSQL_ROOT_PASSWORD=admin ^
+-e MYSQL_DATABASE=tienda ^
+-p 3306:3306 ^
+-v mysql_datos:/var/lib/mysql mysql
+
+Ver volúmenes:
+
+docker volume ls
+
+Inspeccionar volumen:
+
+docker volume inspect mysql_datos
+
+Explicación:
+
+- Guarda los datos fuera del contenedor.
+- Si borras el contenedor, los datos permanecen.
+- Es la forma recomendable con bases de datos.
+
+
+
+----------------------------------------------------
+BLOQUE 6. BACKUP Y RESTAURACIÓN
+----------------------------------------------------
+
+Backup:
+
+docker exec mysql-volumen mysqldump -uroot -padmin tienda > backup.sql
+
+Restaurar:
+
+docker exec -i mysql-volumen mysql -uroot -padmin tienda < backup.sql
+
+Explicación:
+
+- mysqldump exporta la base de datos.
+- mysql permite restaurar el archivo SQL.
+- El fichero backup.sql queda en Windows.
+
+
+
+----------------------------------------------------
+BLOQUE 7. COPIA DEL VOLUMEN COMPLETO
+----------------------------------------------------
+
+Backup del volumen:
+
+docker run --rm ^
+-v mysql_datos:/datos ^
+-v %cd%:/backup alpine ^
+tar czf /backup/mysql_backup.tar.gz /datos
+
+Explicación:
+
+- Crea una copia comprimida del volumen.
+- Útil cuando quieres guardar todos los ficheros físicos de MySQL.
+- Para bases de datos, normalmente es preferible usar mysqldump.
+
+
+
+----------------------------------------------------
+BLOQUE 8. MONITORIZACIÓN
+----------------------------------------------------
+
+docker stats mysql-volumen
+
+docker top mysql-volumen
+
+docker exec -it mysql-volumen mysql -uroot -padmin -e "SHOW PROCESSLIST;"
+
+Explicación:
+
+- docker stats muestra CPU y memoria.
+- docker top muestra procesos del contenedor.
+- SHOW PROCESSLIST muestra conexiones y consultas activas.
+
+
+
+----------------------------------------------------
+BLOQUE 9. PARADA, BORRADO Y LIMPIEZA
+----------------------------------------------------
+
+Detener:
+
+docker stop mysql-volumen
+
+Iniciar:
+
+docker start mysql-volumen
+
+Borrar contenedor:
+
+docker rm mysql-volumen
+
+Borrar volumen:
+
+docker volume rm mysql_datos
+
+Borrar imagen:
+
+docker rmi mysql
+
+Explicación:
+
+- El contenedor se puede borrar.
+- El volumen debe borrarse aparte.
+- Borrar el volumen elimina definitivamente los datos.
+
+
+
+----------------------------------------------------
+BLOQUE 10. IDEA FINAL
+----------------------------------------------------
+
+Para pruebas rápidas:
+
+docker run -d --name mi-mysql ^
+-e MYSQL_ROOT_PASSWORD=admin ^
+-p 3306:3306 mysql
+
+Para trabajo más real:
+
+docker run -d --name mysql-volumen ^
+-e MYSQL_ROOT_PASSWORD=admin ^
+-e MYSQL_DATABASE=tienda ^
+-p 3306:3306 ^
+-v mysql_datos:/var/lib/mysql mysql
+
+Regla sencilla:
+
+- sin volumen: datos temporales
+- con volumen: datos persistentes
+- con mysqldump: backup lógico
+- con docker volume: backup físico
+
+
+====================================================
+FIN
+====================================================

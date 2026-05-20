@@ -1,0 +1,252 @@
+```txt id="im2qql"
+========================================================
+DOCKER - FORMATOS MÁS HABITUALES PARA VER CONTENEDORES
+========================================================
+
+1. FORMATO POR DEFECTO
+--------------------------------------------------------
+
+COMANDO
+
+docker ps
+
+DESCRIPCIÓN
+
+Muestra la información estándar de los contenedores activos.
+
+
+POSIBLE RESULTADO
+
+CONTAINER ID   IMAGE     COMMAND       CREATED         STATUS         PORTS      NAMES
+a12bc34d56ef   nginx     "nginx -g"    2 hours ago     Up 2 hours     80/tcp     web-nginx
+
+
+========================================================
+
+2. MOSTRAR TODOS LOS CONTENEDORES
+--------------------------------------------------------
+
+COMANDO
+
+docker ps -a
+
+DESCRIPCIÓN
+
+Incluye contenedores detenidos.
+
+
+POSIBLE RESULTADO
+
+CONTAINER ID   IMAGE      STATUS                     NAMES
+a12bc34d56ef   nginx      Up 2 hours                 web-nginx
+b98xy76z54aa   alpine     Exited (0) 10 minutes ago alpine-test
+
+
+========================================================
+
+3. MOSTRAR SOLO LOS IDS
+--------------------------------------------------------
+
+COMANDO
+
+docker ps -q
+
+DESCRIPCIÓN
+
+Muestra únicamente los identificadores de los contenedores.
+
+
+POSIBLE RESULTADO
+
+a12bc34d56ef
+f98de67aa321
+
+
+========================================================
+
+4. MOSTRAR EL TAMAÑO DE LOS CONTENEDORES
+--------------------------------------------------------
+
+COMANDO
+
+docker ps -s
+
+DESCRIPCIÓN
+
+Incluye el tamaño ocupado por cada contenedor.
+
+
+POSIBLE RESULTADO
+
+CONTAINER ID   IMAGE     SIZE
+a12bc34d56ef   nginx     15MB (virtual 142MB)
+f98de67aa321   alpine    2MB (virtual 8MB)
+
+
+========================================================
+
+5. MOSTRAR SOLO LOS NOMBRES
+--------------------------------------------------------
+
+COMANDO
+
+docker ps --format "{{.Names}}"
+
+DESCRIPCIÓN
+
+Visualiza únicamente el nombre de cada contenedor.
+
+
+POSIBLE RESULTADO
+
+web-nginx
+mysql-db
+alpine-test
+
+
+========================================================
+
+6. MOSTRAR ID Y NOMBRE
+--------------------------------------------------------
+
+COMANDO
+
+docker ps --format "table {{.ID}}\t{{.Names}}"
+
+DESCRIPCIÓN
+
+Muestra ID y nombre en formato tabla.
+
+
+POSIBLE RESULTADO
+
+CONTAINER ID   NAMES
+a12bc34d56ef   web-nginx
+b98xy76z54aa   alpine-test
+
+
+========================================================
+
+7. MOSTRAR LA IMAGEN UTILIZADA
+--------------------------------------------------------
+
+COMANDO
+
+docker ps --format "table {{.Names}}\t{{.Image}}"
+
+DESCRIPCIÓN
+
+Muestra el nombre del contenedor y la imagen utilizada.
+
+
+POSIBLE RESULTADO
+
+NAMES         IMAGE
+web-nginx     nginx
+bbdd-mysql    mysql:8
+alpine-test   alpine
+
+
+========================================================
+
+8. MOSTRAR LOS PUERTOS
+--------------------------------------------------------
+
+COMANDO
+
+docker ps --format "table {{.Names}}\t{{.Ports}}"
+
+DESCRIPCIÓN
+
+Visualiza los puertos publicados por los contenedores.
+
+
+POSIBLE RESULTADO
+
+NAMES         PORTS
+web-nginx     0.0.0.0:8080->80/tcp
+bbdd-mysql    3306/tcp
+
+
+========================================================
+
+9. MOSTRAR EL ESTADO DEL CONTENEDOR
+--------------------------------------------------------
+
+COMANDO
+
+docker ps --format "table {{.Names}}\t{{.Status}}"
+
+DESCRIPCIÓN
+
+Indica el estado actual del contenedor.
+
+
+POSIBLE RESULTADO
+
+NAMES          STATUS
+web-nginx      Up 3 hours
+alpine-test    Exited (0) 2 minutes ago
+
+
+========================================================
+
+10. INFORMACIÓN COMPLETA DEL CONTENEDOR
+--------------------------------------------------------
+
+COMANDO
+
+docker inspect <id_contenedor>
+
+DESCRIPCIÓN
+
+Devuelve toda la información del contenedor en formato JSON.
+
+
+POSIBLE RESULTADO
+
+[
+  {
+    "Id": "a12bc34d56ef",
+    "Name": "/web-nginx",
+    "State": {
+      "Status": "running"
+    },
+    "Config": {
+      "Image": "nginx"
+    }
+  }
+]
+
+
+========================================================
+CAMPOS MÁS UTILIZADOS EN --format
+========================================================
+
+{{.ID}}         -> ID del contenedor
+{{.Names}}      -> Nombre del contenedor
+{{.Image}}      -> Imagen utilizada
+{{.Status}}     -> Estado actual
+{{.Ports}}      -> Puertos publicados
+{{.RunningFor}} -> Tiempo en ejecución
+{{.Command}}    -> Comando ejecutado
+{{.Size}}       -> Tamaño del contenedor
+
+
+========================================================
+EJEMPLO AVANZADO
+========================================================
+
+COMANDO
+
+docker ps --format "table {{.ID}}\t{{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+
+
+POSIBLE RESULTADO
+
+CONTAINER ID   NAMES       IMAGE      STATUS         PORTS
+a12bc34d56ef   web-nginx   nginx      Up 2 hours     0.0.0.0:8080->80/tcp
+b98xy76z54aa   mysql-db    mysql:8    Up 1 hour      3306/tcp
+
+========================================================
+```

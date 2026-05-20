@@ -1,0 +1,1 @@
+docker run -d  --name mi_wordpress --network mi_red -e WORDPRESS_DB_HOST=mi_mysql  -e WORDPRESS_DB_NAME=miwordpress -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=miclave -v mivolumen:/var/www/html -p 8080:80 wordpress
